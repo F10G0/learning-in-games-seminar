@@ -1,0 +1,298 @@
+\documentclass[a4paper,11pt,twocolumn]{article}
+
+% Packages for formatting
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+% Set margins
+\geometry{a4paper, total={170mm,257mm}, left=20mm, top=20mm}
+
+% Title and author information
+\title{Replicator Dynamics, MWU, and Their Evolutionary Motivation}
+\author{Yifan Gong \\ \small Technical University of Munich}
+\date{June 16, 2026}
+
+\begin{document}
+	
+	\maketitle
+	
+    \section{Introduction}
+    
+    Evolutionary game theory studies how behavior can evolve in a population. It focuses on how successful types spread and unsuccessful types decline over time. Replicator dynamics (RD) are one of the standard models for this process.
+    
+    A similar selection idea appears in learning algorithms. Multiplicative weights update (MWU) gives more weight to actions that performed well and less relative weight to actions that performed poorly. In this sense, MWU can be seen as a discrete-time analogue of RD.
+    
+    The main link is simple: biological evolution, continuous-time dynamics, and discrete-time learning all update relative weights according to relative performance. This connection also leads to a stability question: when can a population state resist small deviations or invading mutants? This is the role of evolutionarily stable strategies (ESS).
+	
+	\section{Evolutionary Motivation}
+	
+	\subsection{Strategies, Fitness, and Natural Selection}
+	
+	Evolutionary game theory combines ideas from population ecology and game theory. It keeps the game-theoretic idea that the payoff of one type depends on the types it meets. However, it gives the basic terms a biological meaning.
+	
+	In this setting, a strategy is not a deliberate choice made by a rational player. It is an inheritable trait or behavioral type in a population. A payoff is not ordinary utility, but Darwinian fitness, usually understood as average reproductive success~[1].
+	
+	The basic selection rule is straightforward: traits with higher fitness tend to become more common, while less successful traits tend to become less common. Replicator dynamics formalize this idea as a differential equation.
+	
+	\subsection{Frequency-Dependent Selection}
+	
+	Fitness is not always fixed. In many evolutionary games, the success of a trait depends on how common this trait is and how common the other traits are. This is called frequency-dependent selection.
+	
+	This makes the dynamics more interesting. A trait may do well when it is rare, but do worse after it becomes common. Its own spread changes the population composition, and this can make other traits more successful.
+	
+	This is why game theory is useful in evolutionary biology. There may be no type that is best against all possible populations. Instead, the success of a type depends on the current population state. Population frequencies and payoffs influence each other.
+	
+	\subsection{The Hawk-Dove Game}
+	
+	The hawk-dove game is a simple example of frequency-dependent selection. It describes a conflict over a resource. There are two behavioral types. Hawks escalate the conflict until one contestant is injured. Doves use a conventional display and retreat if the opponent escalates.
+	
+	Let $G$ be the gain in fitness from winning the resource, and let $C$ be the fitness cost of injury. A hawk obtains the resource against a dove. Two doves share the resource without injury. Two hawks fight, so each has probability one half of winning and probability one half of paying the injury cost.
+	
+	The payoff matrix for the row type is
+	\[
+	\begin{array}{c|cc}
+	 & H & D \\
+	\hline
+	H & \frac{G-C}{2} & G \\
+	D & 0 & \frac{G}{2}
+	\end{array}
+	\]
+	
+	No type is unconditionally better than the other. If most individuals are doves, hawks can spread because they often win the resource. If most individuals are hawks, fighting becomes costly, and doves do relatively better. When $G<C$, a mixed population of hawks and doves can evolve~[1].
+	
+	The key lesson is that evolutionary success depends on the population state. The hawk-dove game also gives the intuition for evolutionary stability: a stable population state should not be easily invaded by rare mutants.
+	
+	\section{Replicator Dynamics}
+	
+	\subsection{One-Population RD}
+	
+	Replicator dynamics describe how the composition of a population changes over time. The population consists of different types, or replicators. Let $x_i(t)$ be the frequency of type $i$ at time $t$. The vector
+	\[
+	x(t) = (x_1(t),\ldots,x_n(t))
+	\]
+	lies in the simplex, so $x_i(t) \geq 0$ and $\sum_i x_i(t)=1$.
+	
+	In a one-population game, the fitness of a type depends on the current population state. Let $A$ be the payoff (or fitness) matrix. If the population state is $x$, then the expected fitness of type $i$ is
+	\[
+	(Ax)_i,
+	\]
+	and the average fitness in the population is
+	\[
+	x^\top A x.
+	\]
+	
+	The one-population replicator dynamics are
+	\[
+	\dot{x}_i = x_i \bigl((Ax)_i - x^\top A x\bigr).
+	\]
+	
+	The equation compares the fitness of type $i$ with the average fitness. If type $i$ is above average, then $\dot{x}_i>0$ and its frequency increases. If it is below average, then $\dot{x}_i<0$ and its frequency decreases.
+	
+	The factor $x_i$ has an important meaning. Only types already present in the population can grow through selection. If $x_i=0$, then the type remains absent. The dynamics also preserve the simplex: frequencies stay non-negative and sum to one.
+	
+	Schuster and Sigmund emphasize that several biological models lead to the same class of replicator equations~[2]. Thus, the equation is not tied to one specific biological story. It captures a general mechanism of relative growth.
+	
+	\subsection{Multi-Population RD}
+	
+	Replicator dynamics can also describe interactions between several populations. In a two-population game, members of population one are matched with members of population two. Let $x \in \Delta(P)$ be the state of population one and $y \in \Delta(Q)$ the state of population two. Let $A$ and $B$ be the payoff matrices for the two populations.
+	
+	The dynamics are
+	\[
+	\dot{x}_p = x_p \bigl((Ay)_p - x^\top Ay\bigr),
+	\]
+	\[
+	\dot{y}_q = y_q \bigl((x^\top B)_q - x^\top B y\bigr).
+	\]
+	
+	For each population, the rule is the same as before. A type grows if its payoff against the other population is above the average payoff of its own population.
+	
+	The same idea extends to $I$ populations. Each population $i$ has a finite set of types $S_i$ and a state $x_i \in \Delta(S_i)$. If type $p \in S_i$ receives payoff
+	\[
+	F_i(e_p, x_{-i}),
+	\]
+	when the other populations are in state $x_{-i}$, then the average payoff in population $i$ is
+	\[
+	F_i(x_i, x_{-i}).
+	\]
+	The corresponding replicator dynamics are
+	\[
+	\dot{x}_{i,p}
+	=
+	x_{i,p}
+	\bigl(
+	F_i(e_p, x_{-i}) - F_i(x_i, x_{-i})
+	\bigr).
+	\]
+	
+	This also has a game-theoretic interpretation. We may think of a finite game with players $i \in I$. Each player has a finite action set $S_i$, and $x_i$ is the mixed strategy of player $i$. The dynamics then describe how each player changes the probability of each action according to its payoff against the current mixed strategies of the other players~[3].
+	
+	\subsection{Unilateral RD}
+	
+	The unilateral form focuses on one agent, or one population, facing an external environment. The environment gives a payoff vector
+	\[
+	u(t) = (u_1(t),\ldots,u_n(t)).
+	\]
+	The component $u_i(t)$ is the current payoff of action or type $i$. The state $x(t)$ is again a probability distribution over the available actions or types.
+	
+	The unilateral replicator dynamics are
+	\[
+	\dot{x}_i = x_i \bigl(u_i(t) - \langle x(t),u(t)\rangle\bigr).
+	\]
+	Here $\langle x(t),u(t)\rangle$ is the average payoff under the current distribution.
+	
+	This is the same relative-growth rule in a more general form. Actions with payoff above the current average gain weight, and actions with payoff below the current average lose weight.
+	
+	The payoff vector $u(t)$ does not have to come from a fixed population game. It may come from an unknown or changing environment. This is why unilateral replicator dynamics are useful beyond biological models.
+	
+	\section{From Replicator Dynamics to MWU}
+	
+	\subsection{Logit Representation of Unilateral RD}
+	
+	We now use the unilateral form to connect replicator dynamics with exponential weights. Recall that
+	\[
+	\dot{x}_i(t)
+	=
+	x_i(t)
+	\bigl(
+	u_i(t)-\langle x(t),u(t)\rangle
+	\bigr).
+	\]
+	The key observation is that this dynamical system has an explicit logit representation.
+	
+	Let
+	\[
+	U_i(t)=\int_0^t u_i(s)\,ds
+	\]
+	be the cumulative payoff of action $i$ up to time $t$. Then the solution can be written as
+	\[
+	x_i(t)
+	=
+	\frac{x_i(0)\exp(U_i(t))}
+	{\sum_j x_j(0)\exp(U_j(t))}.
+	\]
+	If the initial distribution is uniform, this becomes
+	\[
+	x_i(t)
+	=
+	\frac{\exp(U_i(t))}
+	{\sum_j \exp(U_j(t))}.
+	\]
+	
+	The formula is important because it rewrites replicator dynamics in terms of cumulative payoff. Actions with larger cumulative payoff receive exponentially larger weight. This is the same structure used by exponential weights algorithms.
+	
+	\subsection{Continuous-Time Exponential Weights}
+	
+	The logit formula is the continuous-time version of exponential weights. At each time $t$, the weight of action $i$ is proportional to the exponential of its accumulated payoff:
+	\[
+	x_i(t)
+	=
+	\frac{\exp\left(\int_0^t u_i(s)\,ds\right)}
+	{\sum_j \exp\left(\int_0^t u_j(s)\,ds\right)}.
+	\]
+	
+	This formula connects two viewpoints. Exponential weights are usually introduced as learning algorithms, while replicator dynamics are introduced as evolutionary dynamics. In both cases, accumulated payoff is transformed into a probability distribution by exponentiation and normalization.
+	
+	The continuous-time view also gives a regret interpretation. If $x(t)$ follows continuous-time exponential weights, then its accumulated payoff is not much worse than the accumulated payoff of any fixed action. In this sense, the dynamics satisfy a form of external consistency, or no external regret, in continuous time~[3].
+	
+	\subsection{Discrete-Time MWU}
+	
+	Multiplicative weights update is the discrete-time analogue of this idea. Suppose that at round $t$, action $i$ receives payoff $u_i^t$. MWU maintains a weight $w_i^t$ for each action and updates it by
+	\[
+	w_i^{t+1}
+	=
+	w_i^t \exp(\eta u_i^t),
+	\]
+	where $\eta>0$ is a learning rate. The mixed strategy is obtained by normalizing the weights:
+	\[
+	x_i^{t+1}
+	=
+	\frac{w_i^{t+1}}{\sum_j w_j^{t+1}}.
+	\]
+	Equivalently,
+	\[
+	x_i^{t+1}
+	=
+	\frac{x_i^t \exp(\eta u_i^t)}
+	{\sum_j x_j^t \exp(\eta u_j^t)}.
+	\]
+	
+	This update has the same structure as the logit solution of replicator dynamics. The difference is the time model. MWU updates weights in discrete rounds, while replicator dynamics evolve continuously. For small step sizes, the discrete update approximates the continuous-time dynamics.
+	
+	Thus, MWU is an algorithmic form of the same selection principle: relative performance changes relative weight.
+
+    \section{Convergence, Cycling, and Evolutionary Stability}
+    
+    \subsection{No-Regret and Time-Average Convergence}
+    
+    Because of its connection to exponential weights, MWU is a no-regret learning rule. External regret compares the learner's payoff with the payoff of the best fixed action in hindsight. In payoff notation, regret can be written as
+    \[
+    \mathrm{Regret}(T)
+    =
+    \max_i
+    \sum_{t=1}^T
+    \bigl(u_i^t-\langle x^t,u^t\rangle\bigr).
+    \]
+    
+    For discrete-time MWU, the learning rate $\eta$ controls how strongly the weights react to new payoffs. If $\eta$ is too small, the algorithm reacts too slowly. If $\eta$ is too large, the weights may overreact to recent payoffs, which also worsens the regret bound. With a suitable choice such as $\eta=O(1/\sqrt{T})$, MWU obtains
+    \[
+    \mathrm{Regret}(T)=O(\sqrt{T}).
+    \]
+    
+    For continuous-time exponential weights, which correspond to unilateral RD, the regret is bounded by a constant:
+    \[
+    \mathrm{Regret}(T)=O(1).
+    \]
+    This stronger bound is possible because continuous-time RD follows an ideal smooth trajectory. Discrete-time MWU only approximates this trajectory. Its regret analysis must balance payoff adaptation with discretization error, and this is why the regret bound is weaker than in continuous time.
+    
+    The regret bounds show that both MWU and unilateral RD are no-regret dynamics. However, no-regret is an average performance guarantee. It does not imply that the current mixed strategy must converge. This distinction is important in games such as Rock-Paper-Scissors, where the trajectory may cycle around equilibrium instead of converging to it.
+	
+	\subsection{Cycling in Rock-Paper-Scissors}
+	
+	Rock-Paper-Scissors is the standard example where actual play may cycle. A simple zero-sum payoff matrix for the row player is
+	\[
+	\begin{array}{c|ccc}
+	 & R & P & S \\
+	\hline
+	R & 0 & -1 & 1 \\
+	P & 1 & 0 & -1 \\
+	S & -1 & 1 & 0
+	\end{array}
+	\]
+	
+	The cyclic structure can be read as
+	\[
+	R \succ S,\qquad S \succ P,\qquad P \succ R.
+	\]
+	If rock becomes common, paper becomes profitable. If paper becomes common, scissors becomes profitable. If scissors becomes common, rock becomes profitable again.
+	
+	Under replicator dynamics, this feedback can make the population state move around the mixed equilibrium instead of converging to it. Thus, the time-average behavior can approach equilibrium, while the actual path continues to cycle.
+    
+    \subsection{Evolutionarily Stable Strategies}
+    
+    Evolutionarily stable strategies (ESS) strengthen the idea of a rest point. A rest point, or stationary state, only means that the population does not move under the current replicator dynamics. But replicator dynamics do not create missing types, so a pure population state may be a rest point simply because no other type is present.
+    
+    ESS adds an invasion test. If a small group of mutants can obtain higher fitness and spread, then the resident state is not evolutionarily stable.
+    
+    The hawk-dove game makes this distinction intuitive. A pure dove population is a rest point, because no hawks are present. However, it is not an ESS, since a few mutant hawks can exploit the doves and spread. In the usual case \(G<C\), pure hawk is also not an ESS, because fighting is too costly. In that case, the stable outcome is a mixed population.
+    
+    \section{Conclusion}
+    
+    The central idea is that relative performance changes relative weight. Replicator dynamics express this idea as a continuous-time evolutionary process, while MWU expresses it as a discrete-time learning rule.
+    
+    This continuous-discrete difference matters: the smooth ideal dynamics and the round-by-round algorithm have related behavior, but not exactly the same performance guarantees.
+    
+    Finally, these dynamics show both useful convergence behavior and possible non-convergence. They can give stable long-run average behavior, but the actual path may still cycle. Evolutionary stability adds another question: not only whether a state is stationary, but whether it can resist invasion.
+	
+	\section*{References}
+	\begin{enumerate}
+		\item K. Sigmund and M. A. Nowak, ``Evolutionary game theory,'' \textit{Current Biology}, vol. 9, no. 14, pp. R503--R505, 1999.
+		\item P. Schuster and K. Sigmund, ``Replicator dynamics,'' \textit{Journal of Theoretical Biology}, vol. 100, no. 3, pp. 533--538, 1983.
+		\item S. Sorin, ``Replicator dynamics: Old and new,'' \textit{Journal of Dynamics and Games}, vol. 7, no. 4, pp. 365--386, 2020.
+	\end{enumerate}
+	
+\end{document}
