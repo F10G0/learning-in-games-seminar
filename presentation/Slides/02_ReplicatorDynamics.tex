@@ -1,0 +1,614 @@
+\section{Replicator Dynamics}
+
+
+\subsection{One-Population RD}
+% one-population slides
+
+\begin{frame}
+  \centering
+  \vspace{1cm}
+
+  {\usebeamercolor[fg]{title}\Large\bfseries One-Population Viewpoint}
+
+  \vspace{0.8cm}
+
+  \begin{tikzpicture}[>=Latex]
+    % outer population box
+    \draw[rounded corners, thick] (-5,-2) rectangle (5,2);
+    \node at (0,1.6) {\textbf{Population}};
+
+    % Hawk group
+    \node[
+      draw,
+      thick,
+      ellipse,
+      fill=purple!15,
+      align=center,
+      minimum width=3.2cm,
+      minimum height=1.8cm
+    ] (Hgroup) at (-2.3,0) {\textbf{Type H}\\[0.2cm] H \quad H};
+
+    % Dove group
+    \node[
+      draw,
+      thick,
+      ellipse,
+      fill=green!15,
+      align=center,
+      minimum width=3.2cm,
+      minimum height=1.8cm
+    ] (Dgroup) at (2.3,0) {\textbf{Type D}\\[0.2cm] D \quad D \quad D \quad D};
+
+    % interaction arrow
+    \draw[<->, thick] (Hgroup) -- (Dgroup);
+  \end{tikzpicture}
+
+  \vspace{0.5cm}
+
+  {\small Interactions within one population}
+\end{frame}
+
+\begin{frame}
+  \frametitle{One Population: State}
+
+  \vspace{0.8cm}
+
+  \begin{itemize}
+    \item The population consists of $n$ types.
+    \item $x_i(t)$ is the frequency of type $i$ at time $t$.
+    \item The population state is a probability vector:
+  \end{itemize}
+
+  \[
+    x(t) = (x_1(t), \ldots, x_n(t)),
+    \qquad
+    x_i(t) \geq 0,
+    \qquad
+    \sum_i x_i(t) = 1.
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Expected and Average Fitness}
+
+  \begin{itemize}
+    \item Let $A$ be the payoff matrix.
+    \item $A_{ij}$ is the payoff of type $i$ when meeting type $j$.
+    \item The expected fitness of type $i$ is
+  \end{itemize}
+
+  \[
+    f_i(x) = \sum_j A_{ij}x_j = (Ax)_i.
+  \]
+
+  \vspace{0.2cm}
+
+  \begin{itemize}
+    \item The average fitness of the whole population is
+  \end{itemize}
+
+  \[
+    \bar f(x)
+    =
+    \sum_i x_i f_i(x)
+    =
+    x^\top A x.
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Replicator Dynamics}
+
+  \vspace{0.2cm}
+
+  \[
+    \dot{x}_i
+    =
+    x_i \bigl(f_i(x) - \bar f(x)\bigr)
+  \]
+
+  \vspace{0.5cm}
+
+  \begin{itemize}
+    \item If $f_i(x) > \bar f(x)$, then $\dot{x}_i > 0$.
+    \item Type $i$ grows in frequency.
+
+    \vspace{0.6cm}
+    
+    \item If $f_i(x) < \bar f(x)$, then $\dot{x}_i < 0$.
+    \item Type $i$ declines in frequency.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Example: A Hawk-Dove Population}
+
+  \[
+    x =
+    \begin{pmatrix}
+      x_H \\
+      x_D
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      0.4 \\
+      0.6
+    \end{pmatrix}
+  \]
+
+  {
+    \large
+    \[
+    \renewcommand{\arraystretch}{1.2}
+    A =
+    \begin{pmatrix}
+      \frac{G-C}{2} & G \\
+      0 & \frac{G}{2}
+    \end{pmatrix}
+    \]
+  }
+
+  \vspace{0.6cm}
+
+  \begin{itemize}
+    \item $x_H = 0.4$: $40\%$ hawks.
+    \item $x_D = 0.6$: $60\%$ doves.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Computing Fitness}
+
+  Let $G=2$ and $C=4$.
+
+  \[
+    A =
+    \begin{pmatrix}
+      -1 & 2 \\
+      0 & 1
+    \end{pmatrix},
+    \qquad
+    x =
+    \begin{pmatrix}
+      0.4 \\
+      0.6
+    \end{pmatrix}
+  \]
+
+  \[
+    f_H(x) = -1 \cdot 0.4 + 2 \cdot 0.6 = 0.8
+  \]
+
+  \[
+    f_D(x) = 0 \cdot 0.4 + 1 \cdot 0.6 = 0.6
+  \]
+
+  \[
+    \bar f(x)
+    =
+    0.4 \cdot 0.8 + 0.6 \cdot 0.6
+    =
+    0.68
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Computing Dynamics}
+
+  \vspace{-0.2cm}
+
+  We computed
+
+  \vspace{-0.2cm}
+
+  \[
+    f_H(x)=0.8,
+    \qquad
+    f_D(x)=0.6,
+    \qquad
+    \bar f(x)=0.68.
+  \]
+
+  \[
+    \dot{x}_H
+    =
+    0.4(0.8-0.68)
+    =
+    0.048
+    >
+    0
+  \]
+
+  \[
+    \dot{x}_D
+    =
+    0.6(0.6-0.68)
+    =
+    -0.048
+    <
+    0
+  \]
+
+  \vspace{0.2cm}
+
+  \begin{itemize}
+    \item Hawks are currently above average, so their frequency increases.
+    \item Doves are currently below average, so their frequency decreases.
+  \end{itemize}
+\end{frame}
+
+
+\subsection{Two-Population RD}
+% two-population slides
+
+\begin{frame}
+  \centering
+  \vspace{1.2cm}
+
+  {\usebeamercolor[fg]{title}\Large\bfseries Two-Population Viewpoint}
+
+  \vspace{0.6cm}
+
+  \begin{tikzpicture}[>=Latex]
+    \draw[rounded corners, thick] (-4.8,-1.6) rectangle (-1.2,1.6);
+    \draw[rounded corners, thick] (1.2,-1.6) rectangle (4.8,1.6);
+
+    \node at (-3,1.2) {\textbf{Population 1}};
+    \node at (3,1.2) {\textbf{Population 2}};
+
+    \node[circle, draw, fill=purple!15, minimum size=0.8cm] (p1) at (-3.8,0.4) {$p_1$};
+    \node[circle, draw, fill=green!15, minimum size=0.8cm] (p2) at (-2.2,-0.8) {$p_2$};
+
+    \node[circle, draw, fill=blue!15, minimum size=0.8cm] (q1) at (2.2,0.4) {$q_1$};
+    \node[circle, draw, fill=yellow!15, minimum size=0.8cm] (q2) at (3.8,-0.8) {$q_2$};
+
+    \draw[<->, thick] (p1) -- (q1);
+    \draw[<->, thick] (p1) -- (q2);
+    \draw[<->, thick] (p2) -- (q1);
+    \draw[<->, thick] (p2) -- (q2);
+  \end{tikzpicture}
+
+  \vspace{0.5cm}
+
+  {\small Interactions across two distinct populations}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Example: Speed and Strength}
+
+  \vspace{-0.2cm}
+  \hspace*{-0.6cm}
+    \renewcommand{\arraystretch}{0.8}
+    \begin{tabular}{c c c}
+      \diagbox{\small Pop.}{\small Type}
+      & \textbf{Speed type} & \textbf{Strength type} \\
+
+      \textbf{Predators} &
+      \begin{tabular}{c}
+        \small Cheetah \\
+        \includegraphics[width=0.28\textwidth]{Figures/cheetah} \\[-0.1cm]
+        {\tiny Image: Bruno Almeida, Pexels.}
+      \end{tabular}
+      &
+      \begin{tabular}{c}
+        \small Lion \\
+        \includegraphics[width=0.28\textwidth]{Figures/lion} \\[-0.1cm]
+        {\tiny Image: Petr Ganaj, Pexels.}
+      \end{tabular}
+      \\
+
+      \textbf{Prey} &
+      \begin{tabular}{c}
+        \small Gazelle \\
+        \includegraphics[width=0.28\textwidth]{Figures/gazelle} \\[-0.1cm]
+        {\tiny Image: Munna Mandalapu, Pexels.}
+      \end{tabular}
+      &
+      \begin{tabular}{c}
+        \small Buffalo \\
+        \includegraphics[width=0.28\textwidth]{Figures/buffalo} \\[-0.1cm]
+        {\tiny Image: Jack Borno, Pexels.}
+      \end{tabular}
+    \end{tabular}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Cross-Population Fitness}
+
+  \begin{itemize}
+    \setlength\itemsep{0.3cm}
+    \item Speed predators are better at chasing speed prey.
+    \item Strength predators are better at catching strength prey.
+    \item If speed predators become common, strength prey gain a survival advantage.
+    \item If strength prey become common, strength predators gain a better food source.
+    \item The opposite feedback can also occur.
+    \item Thus, each population changes the fitness landscape of the other.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Two Populations: State}
+
+  \vspace{0.2cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.3cm}
+    \item Abstractly, there are two interacting populations.
+    \item Population 1 has state $x \in \Delta(P)$.
+    \item Population 2 has state $y \in \Delta(Q)$.
+  \end{itemize}
+
+  \vspace{0.5cm}
+
+  \[
+    x =
+    \begin{pmatrix}
+      x_1 \\ \vdots \\ x_P
+    \end{pmatrix},
+    \qquad
+    y =
+    \begin{pmatrix}
+      y_1 \\ \vdots \\ y_Q
+    \end{pmatrix}
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Two Populations: Payoff Matrices}
+
+  \vspace{0.2cm}
+
+  In each interaction, one type from population 1 meets one type from population 2.
+
+  \vspace{0.8cm}
+
+  If type $p$ meets type $q$, the encounter produces two payoffs:
+
+  \[
+    (p,q) \longmapsto (A_{pq}, B_{pq})
+  \]
+
+  \vspace{0.4cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.3cm}
+    \item $A_{pq}$ is the payoff of population 1 type $p$.
+    \item $B_{pq}$ is the payoff of population 2 type $q$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Two Populations: Fitness}
+
+  \[
+    f^1_p(x,y) = (Ay)_p,
+    \qquad
+    \bar f^1(x,y) = x^\top A y
+  \]
+
+  \[
+    f^2_q(x,y) = (x^\top B)_q,
+    \qquad
+    \bar f^2(x,y) = x^\top B y
+  \]
+
+  \vspace{0.8cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.3cm}
+    \item Expected fitness is computed against the other population.
+    \item Average fitness is used for comparison within the same population.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Two-Population Replicator Dynamics}
+
+  \[
+    \dot{x}_p
+    =
+    x_p \bigl(f^1_p(x,y) - \bar f^1(x,y)\bigr)
+  \]
+
+  \[
+    \dot{y}_q
+    =
+    y_q \bigl(f^2_q(x,y) - \bar f^2(x,y)\bigr)
+  \]
+
+  \vspace{1cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.3cm}
+    \item Payoffs come from cross-population interactions.
+    \item Growth is determined by comparison within the same population.
+  \end{itemize}
+\end{frame}
+
+
+\subsection{Many-Population RD}
+% many-population slide
+
+\begin{frame}
+  \centering
+  \vspace{0.6cm}
+
+  {\usebeamercolor[fg]{title}\Large\bfseries Many-Population Viewpoint}
+
+  \vspace{0.6cm}
+
+  \begin{tikzpicture}[>=Latex]
+    % ---------------- Pop 1 ----------------
+    \node[draw, rounded corners, minimum width=2.8cm, minimum height=1.6cm] (A) at (-3,1.4) {};
+    \node at (-3,1.75) {\textbf{Pop 1}};
+
+    \node[circle, draw, fill=red!25,    minimum size=0.32cm] at (-3.55,1.05) {};
+    \node[circle, draw, fill=blue!25,   minimum size=0.32cm] at (-3.00,1.05) {};
+    \node[circle, draw, fill=green!25,  minimum size=0.32cm] at (-2.45,1.05) {};
+
+    % ---------------- Pop 2 ----------------
+    \node[draw, rounded corners, minimum width=3.4cm, minimum height=1.6cm] (B) at (3,1.4) {};
+    \node at (3,1.75) {\textbf{Pop 2}};
+
+    \node[circle, draw, fill=purple!25, minimum size=0.32cm] at (2.15,1.05) {};
+    \node[circle, draw, fill=yellow!35, minimum size=0.32cm] at (2.70,1.05) {};
+    \node[circle, draw, fill=cyan!25,   minimum size=0.32cm] at (3.25,1.05) {};
+    \node[circle, draw, fill=orange!25, minimum size=0.32cm] at (3.80,1.05) {};
+
+    % ---------------- Pop 3 ----------------
+    \node[draw, rounded corners, minimum width=4.0cm, minimum height=1.6cm] (C) at (-3,-1.2) {};
+    \node at (-3,-0.8) {\textbf{Pop 3}};
+
+    \node[circle, draw, fill=teal!25,    minimum size=0.32cm] at (-4.10,-1.5) {};
+    \node[circle, draw, fill=magenta!25, minimum size=0.32cm] at (-3.55,-1.5) {};
+    \node[circle, draw, fill=lime!30,    minimum size=0.32cm] at (-3.00,-1.5) {};
+    \node[circle, draw, fill=brown!25,   minimum size=0.32cm] at (-2.45,-1.5) {};
+    \node[circle, draw, fill=gray!30,    minimum size=0.32cm] at (-1.90,-1.5) {};
+
+    % ---------------- Pop 4 ----------------
+    \node[draw, rounded corners, minimum width=2.2cm, minimum height=1.6cm] (D) at (3,-1.2) {};
+    \node at (3,-0.8) {\textbf{Pop 4}};
+
+    \node[circle, draw, fill=green!60,   minimum size=0.32cm] at (2.75,-1.5) {};
+    \node[circle, draw, fill=orange!60, minimum size=0.32cm] at (3.25,-1.5) {};
+
+    % ------------- population interactions -------------
+    \draw[<->, thick] (A) -- (B);
+    \draw[<->, thick] (A) -- (C);
+    \draw[<->, thick] (A) -- (D);
+    \draw[<->, thick] (B) -- (C);
+    \draw[<->, thick] (B) -- (D);
+    \draw[<->, thick] (C) -- (D);
+  \end{tikzpicture}
+
+  \vspace{0.5cm}
+
+  {\small The same rule extends to many interacting populations}
+\end{frame}
+
+\begin{frame}
+  \frametitle{From Two to Many Populations}
+
+  \vspace{0.2cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.2cm}
+    \item The same rule extends to $I$ interacting populations.
+    \item Population $i$ has state $x^i \in \Delta(S_i)$.
+    \item Type $p \in S_i$ is evaluated against $x^{-i}$.
+    \item The comparison is against population $i$'s own average payoff.
+  \end{itemize}
+
+  \vspace{0.4cm}
+
+  \[
+    \dot{x}^i_p
+    =
+    x^i_p
+    \Bigl(
+      F^i(e_p, x^{-i})
+      -
+      F^i(x^i, x^{-i})
+    \Bigr).
+  \]
+\end{frame}
+
+
+\subsection{Unilateral RD}
+% unilateral slides
+
+\begin{frame}
+  \centering
+  \vspace{1.6cm}
+
+  {\usebeamercolor[fg]{title}\Large\bfseries Unilateral Viewpoint}
+
+  \vspace{0.8cm}
+
+  \begin{tikzpicture}[>=Latex]
+    \node[
+      draw,
+      rounded corners,
+      align=center,
+      minimum width=3.2cm,
+      minimum height=1.6cm
+    ] (L) at (-2.5,0) {\textbf{Population}\\$x(t)$};
+
+    \node[
+      draw,
+      rounded corners,
+      align=center,
+      minimum width=3.2cm,
+      minimum height=1.6cm
+    ] (E) at (2.5,0) {\textbf{Environment}};
+
+    \draw[->, thick] (E) -- node[above] {$u(t)$} (L);
+  \end{tikzpicture}
+
+  \vspace{0.8cm}
+
+  {\small Only the payoff vector matters}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Unilateral Viewpoint}
+
+  \vspace{0.4cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.2cm}
+    \item Now focus on one population or one learner.
+    \item The environment provides a payoff vector $u(t)$.
+    \item $u_i(t)$ is the payoff of action or type $i$ at time $t$.
+  \end{itemize}
+
+  \vspace{0.4cm}
+
+  \[
+    u(t) = (u_1(t), \ldots, u_n(t))
+  \]
+
+  \[
+    \langle x(t), u(t) \rangle
+    =
+    \sum_i x_i(t)u_i(t)
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Unilateral Replicator Dynamics}
+
+  \vspace{0.4cm}
+
+  \[
+    \dot{x}_i(t)
+    =
+    x_i(t)
+    \bigl(
+      u_i(t) - \langle x(t), u(t) \rangle
+    \bigr)
+  \]
+
+  \vspace{1.2cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item Actions above the current average gain weight.
+    \item Actions below the current average lose weight.
+    \item The payoff vector may come from an unknown or changing environment.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Why This Form Matters}
+
+  \vspace{0.8cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item Different RD settings can be written in the same unilateral form.
+    \item The payoff source is hidden inside $u(t)$.
+    \item The update rule only sees relative performance.
+    \item This is the bridge to MWU.
+  \end{itemize}
+\end{frame}

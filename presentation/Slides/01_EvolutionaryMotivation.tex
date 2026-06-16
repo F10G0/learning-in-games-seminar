@@ -1,0 +1,143 @@
+\section{Evolutionary Motivation}
+
+\begin{frame}
+  \frametitle{Games: Strategic Interaction}
+
+  \vspace{-0.4cm}
+
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{Figures/chess_game}\\[-0.1cm]
+    {\tiny Image: Hassan Pasha, Unsplash.}
+  \end{center}
+
+  \vspace{-0.2cm}
+
+  \begin{itemize}
+    \item In a game, the outcome depends on the choices of several participants.
+    \item A strategy is not good or bad in isolation.
+    \item Its success depends on what others do.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Evolutionary Viewpoint}
+
+  \vspace{-0.4cm}
+
+  \begin{center}
+    \includegraphics[width=0.5\textwidth]{Figures/deer_fighting}\\[-0.1cm]
+    {\tiny Image: Mathew Schwartz, Unsplash.}
+  \end{center}
+
+  \vspace{-0.2cm}
+
+  \begin{itemize}
+    \item Similar interdependence appears in nature.
+    \item Individuals compete, cooperate, and adapt.
+    \item Some behavioral types spread, while others disappear.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Reinterpreting Game-Theoretic Terms}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.5}
+  \setlength{\tabcolsep}{8pt}
+  \begin{tabularx}{1.05\textwidth}{l|X}
+    \textbf{Classical game theory} & \textbf{Evolutionary game theory} \\
+    \hline
+    Player & Member of a population \\
+    Strategy & Inheritable trait or behavioral type \\
+    Payoff & Fitness / reproductive success \\
+    Better response & Higher relative fitness \\
+    Learning / adaptation & Natural selection \\
+  \end{tabularx}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Frequency-Dependent Selection}
+
+  \vspace{0.4cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.3cm}
+    \item Fitness is often not fixed.
+    \item The success of a type may depend on the current population state.
+    \item A type can perform well when rare, but worse when common.
+    \item Therefore, population frequencies and payoffs influence each other.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Example: The Hawk-Dove Game}
+
+  \vspace{-0.8cm}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+        \textbf{Hawk}
+
+        \vspace{0.5cm}
+
+        \includegraphics[width=0.86\textwidth]{Figures/hawk}\\[-0.1cm]
+        {\tiny Image: Mathew Schwartz, Unsplash.}
+
+        \vspace{0.2cm}
+
+        \begin{itemize}
+          \item Escalates the conflict
+          \item Risks injury in a fight
+        \end{itemize}
+      \end{center}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+        \textbf{Dove}
+
+        \vspace{0.2cm}
+
+        \begin{itemize}
+          \item Displays conventionally
+          \item Retreats if the opponent escalates
+        \end{itemize}
+
+        \vspace{0.2cm}
+
+        \includegraphics[width=0.76\textwidth]{Figures/dove}\\[-0.1cm]
+        {\tiny Image: AI-generated, ChatGPT Images.}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Hawk-Dove Payoff Matrix}
+
+  \vspace{-0.8cm}
+
+  {
+    \large
+    \renewcommand{\arraystretch}{1.8}
+    \setlength{\arraycolsep}{12pt}
+    \[
+    \begin{array}{c|cc}
+        & H & D \\
+      \hline
+      H & \frac{\scriptstyle G-C}{\scriptstyle 2} & G \\
+      D & 0 & \frac{\scriptstyle G}{\scriptstyle 2}
+    \end{array}
+    \]
+  }
+
+  \vspace{0.4cm}
+
+  \begin{itemize}
+    \item $G$: gain from winning the resource.
+    \item $C$: cost of injury.
+    \item When $G < C$, neither pure type is unconditionally best.
+    \item A mixed population of hawks and doves can emerge.
+  \end{itemize}
+\end{frame}

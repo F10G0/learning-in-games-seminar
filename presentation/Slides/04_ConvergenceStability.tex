@@ -1,0 +1,759 @@
+\section{Convergence, Cycling, and Evolutionary Stability}
+
+
+\subsection{No-Regret Guarantees}
+
+\begin{frame}
+  \frametitle{Recall: External Regret}
+
+  \vspace{0.5cm}
+
+  External regret compares the learner with the best fixed action in hindsight:
+
+  \vspace{0.2cm}
+
+  \[
+    R_T
+    =
+    \max_i
+    \int_0^T
+    \bigl(
+      u_i(t)-\langle x(t),u(t)\rangle
+    \bigr)\,dt.
+  \]
+
+  \vspace{0.7cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item MWU: $R_T = O(\sqrt{T})$.
+    \item u-RD / continuous-time exponential weights: $R_T = O(1)$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Proof: Constant Regret Bound}
+
+  \vspace{-0.2cm}
+
+  From u-RD,
+
+  \vspace{-0.1cm}
+
+  \[
+    \frac{d}{dt}\log x_i(t)
+    =
+    u_i(t)-\langle x(t),u(t)\rangle.
+  \]
+
+  \vspace{0.4cm}
+
+  Integrating gives
+
+  \[
+    \int_0^T
+    \bigl(
+      u_i(t)-\langle x(t),u(t)\rangle
+    \bigr)\,dt
+    =
+    \log x_i(T)-\log x_i(0).
+  \]
+
+  \vspace{0.4cm}
+
+  Since $x_i(T)\leq 1$,
+
+  \[
+    \log x_i(T)-\log x_i(0)
+    \leq
+    -\log x_i(0).
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Proof: Constant Regret Bound}
+
+  \vspace{-0.2cm}
+
+  For every fixed type $i$,
+
+  \vspace{-0.1cm}
+
+  \[
+    \int_0^T
+    \bigl(
+      u_i(t)-\langle x(t),u(t)\rangle
+    \bigr)\,dt
+    \leq
+    -\log x_i(0).
+  \]
+
+  \vspace{0.4cm}
+
+  Therefore,
+
+  \[
+    R_T
+    =
+    \max_i
+    \int_0^T
+    \bigl(
+      u_i(t)-\langle x(t),u(t)\rangle
+    \bigr)\,dt
+    \leq
+    \max_i -\log x_i(0).
+  \]
+
+  \vspace{0.6cm}
+
+  \begin{itemize}
+    \item If $x_i(0)>0$ for all $i$, this bound is finite.
+    \item For uniform initialization, $R_T\leq \log n$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Why Are the Bounds Different?}
+
+  \vspace{-0.2cm}
+
+  \[
+    R_T^{\mathrm{MWU}} = O(\sqrt{T}),
+    \qquad
+    R_T^{\mathrm{u\text{-}RD}} = O(1).
+  \]
+
+  \vspace{0.8cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+
+    \item u-RD is a continuous-time idealization.
+    \item MWU is a discrete-time approximation of this trajectory.
+    \item The learning rate $\eta$ controls the step size.
+    \item If $\eta$ is too large, the update may overreact.
+    \item If $\eta$ is too small, the algorithm adapts too slowly.
+  \end{itemize}
+\end{frame}
+
+
+\subsection{Cycling in Rock-Paper-Scissors}
+
+\begin{frame}
+  \frametitle{RPS as Evolutionary Types}
+
+  \vspace{0.4cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item A large population contains three inherited types:
+  \end{itemize}
+
+  \[
+    R,\quad P,\quad S
+  \]
+
+  \vspace{0.4cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item Individuals do not change their type.
+    \item They are randomly matched to play RPS.
+    \item Types with above-average fitness increase in frequency.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Rock-Paper-Scissors Payoff}
+
+  \[
+    A =
+    \begin{pmatrix}
+       0 & -1 &  1 \\
+       1 &  0 & -1 \\
+      -1 &  1 &  0
+    \end{pmatrix}
+  \]
+
+  \vspace{0.4cm}
+
+  \[
+    R \succ S,
+    \qquad
+    S \succ P,
+    \qquad
+    P \succ R.
+  \]
+
+  \vspace{0.4cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item No type is unconditionally best.
+    \item Fitness depends on the current population state.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Cycling Can Occur}
+
+  \vspace{-0.6cm}
+
+  \begin{center}
+    \begin{tikzpicture}[>=Latex, thick]
+      \node[draw, rounded corners, align=center, minimum width=3.4cm, minimum height=1.1cm] (R) at (0,2.6)
+        {High frequency\\of $R$-types};
+
+      \node[draw, rounded corners, align=center, minimum width=3.4cm, minimum height=1.1cm] (P) at (-3.6,-1.6)
+        {High frequency\\of $P$-types};
+
+      \node[draw, rounded corners, align=center, minimum width=3.4cm, minimum height=1.1cm] (S) at (3.6,-1.6)
+        {High frequency\\of $S$-types};
+
+      \draw[->] (R) -- node[xshift=-20pt, left, align=center] {\small $P$-types\\\small gain fitness} (P);
+      \draw[->] (P) -- node[below, align=center] {\small $S$-types\\\small gain fitness} (S);
+      \draw[->] (S) -- node[xshift=20pt, right, align=center] {\small $R$-types\\\small gain fitness} (R);
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Mixed Equilibrium}
+
+  \vspace{-0.6cm}
+
+  \begin{center}
+    \begin{tikzpicture}[>=Latex, thick]
+      % faded outer states
+      \node[
+        draw=black!20,
+        text=black!35,
+        rounded corners,
+        align=center,
+        minimum width=3.4cm,
+        minimum height=1.1cm
+      ] (R) at (0,2.6)
+        {High frequency\\of $R$-types};
+
+      \node[
+        draw=black!20,
+        text=black!35,
+        rounded corners,
+        align=center,
+        minimum width=3.4cm,
+        minimum height=1.1cm
+      ] (P) at (-3.6,-1.6)
+        {High frequency\\of $P$-types};
+
+      \node[
+        draw=black!20,
+        text=black!35,
+        rounded corners,
+        align=center,
+        minimum width=3.4cm,
+        minimum height=1.1cm
+      ] (S) at (3.6,-1.6)
+        {High frequency\\of $S$-types};
+
+      % faded arrows
+      \draw[->, draw=black!20] 
+        (R) -- node[xshift=-20pt, left, align=center, text=black!35]
+        {\small $P$-types\\\small gain fitness} (P);
+
+      \draw[->, draw=black!20]
+        (P) -- node[below, align=center, text=black!35]
+        {\small $S$-types\\\small gain fitness} (S);
+
+      \draw[->, draw=black!20]
+        (S) -- node[xshift=20pt, right, align=center, text=black!35]
+        {\small $R$-types\\\small gain fitness} (R);
+
+      % highlighted equilibrium
+      \node[
+        ellipse,
+        draw,
+        thick,
+        minimum width=2.8cm,
+        minimum height=1.1cm,
+        align=center
+      ] (E) at (0,0)
+      {$\left(\frac13,\frac13,\frac13\right)$};
+        
+      \node at (0,-0.9) {\small mixed equilibrium};
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Average vs. Last-Iterate}
+
+  \vspace{-0.6cm}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+        \textbf{Average behavior}
+      \end{center}
+
+      \begin{itemize}
+        \item Controlled by no-regret.
+        \item Long-run average performance stabilizes.
+        \item Time averages may approach equilibrium behavior.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+        \textbf{Last iterate}
+      \end{center}
+
+      \begin{itemize}
+        \item The current state $x(t)$ need not converge.
+        \item In RPS, the trajectory may keep cycling.
+        \item Equilibrium can be surrounded, not reached.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5cm}
+
+  \begin{center}
+    \small
+    No-regret is an average-performance guarantee, not a last-iterate convergence guarantee.
+  \end{center}
+\end{frame}
+
+
+\subsection{Evolutionary Stability}
+
+\begin{frame}
+  \frametitle{Rest Points}
+
+  \vspace{1cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.6cm}
+    \item A rest point is a state where the dynamics stop moving.
+    \item In RD, this means all type frequencies stay unchanged.
+    \item But “not moving” does not automatically mean “stable”.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Stationary Does Not Mean Stable}
+
+  \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=0.9\textwidth,
+        height=0.6\textheight,
+        axis lines=left,
+        xmin=-0.45, xmax=1.15,
+        ymin=-0.12, ymax=0.08,
+        xtick=\empty,
+        ytick=\empty,
+        xlabel={$x$},
+        ylabel={$f(x)$},
+        samples=200,
+        domain=-0.4:1.1
+      ]
+        \addplot[thick] {x^4 - x^3};
+
+        \addplot[only marks, mark=*, mark size=1.8pt] coordinates {(0,0)};
+        \node at (axis cs:0.0,0.03) {\small slope $=0$};
+
+        \addplot[only marks, mark=*, mark size=1.8pt] coordinates {(0.75,-0.10546875)};
+        \node at (axis cs:0.4,-0.1) {\small local minimum};
+      \end{axis}
+    \end{tikzpicture}
+  \end{center}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item A zero derivative only means that motion stops locally.
+    \item Stability asks what happens after a small perturbation.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Rest Points and Mutants}
+
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{center}
+        \includegraphics[width=\textwidth]{Figures/mutant_virus}\\[-0.1cm]
+        {\tiny Image: Mohamed Nohassi, Unsplash.}
+      \end{center}
+    \end{column}
+
+    \begin{column}{0.54\textwidth}
+      \begin{itemize}
+        \setlength\itemsep{0.35cm}
+        \item In evolution, perturbations can be rare mutants.
+        \item A resident population may look stationary.
+        \item But mutants may obtain higher fitness and spread.
+        \item Therefore, rest points alone are not enough.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Evolutionary Stability}
+
+  \vspace{1.6cm}
+
+  \begin{center}
+    \Large\textbf{Can rare mutants invade?}
+  \end{center}
+
+  \pause
+
+  \vspace{0.8cm}
+
+  \begin{center}
+    \small
+    This is the intuition behind ESS.
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Hawk-Dove: Rest Point vs. ESS}
+
+  \vspace{-0.6cm}
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+        \textbf{Rest point}
+      \end{center}
+
+      \begin{itemize}
+        \item If only doves are present, the state does not move.
+        \item But absent types are not tested.
+        \item So this is not enough for evolutionary stability.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+        \textbf{ESS}
+      \end{center}
+
+      \begin{itemize}
+        \item Tests rare invading types.
+        \item Rare hawks can invade a dove population.
+        \item Mutants must not successfully spread.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5cm}
+
+  \begin{center}
+    \small
+    Stability is not just “not moving”; it means resisting invasion.
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Hawk-Dove Example Revisited}
+
+  Recall our numerical example:
+
+  \[
+    G=2,
+    \qquad
+    C=4,
+    \qquad
+    A =
+    \begin{pmatrix}
+      -1 & 2 \\
+       0 & 1
+    \end{pmatrix}
+  \]
+
+  \vspace{0.3cm}
+
+  In this game, neither type is unconditionally dominated.
+
+  \pause
+
+  \vspace{0.6cm}
+
+  We focus on the interior mixed candidate:
+  
+  \vspace{0.2cm}
+
+  \[
+    x^\ast =
+    \begin{pmatrix}
+      p \\
+      1-p
+    \end{pmatrix},
+    \qquad
+    p>0,
+    \qquad
+    1-p>0.
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Interior Rest Point Condition}
+
+  Since
+
+  \vspace{-0.3cm}
+
+  \[
+    \dot{x}_i
+    =
+    x_i(f_i(x)-\bar f(x)),
+  \]
+
+  \vspace{0.2cm}
+
+  and both types are present, we need
+
+  \vspace{-0.3cm}
+
+  \[
+    f_H(x^\ast)-\bar f(x^\ast)=0,
+    \qquad
+    f_D(x^\ast)-\bar f(x^\ast)=0.
+  \]
+
+  \vspace{0.2cm}
+
+  Therefore,
+
+  \vspace{-0.3cm}
+
+  \[
+    f_H(x^\ast)=f_D(x^\ast).
+  \]
+
+  \vspace{0.2cm}
+
+  \begin{itemize}
+    \item At an interior rest point, all present types have equal fitness.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Finding the Mixed Rest Point}
+
+  \vspace{-0.6cm}
+
+  \[
+    Ax^\ast
+    =
+    \begin{pmatrix}
+      -1 & 2 \\
+       0 & 1
+    \end{pmatrix}
+    \begin{pmatrix}
+      p \\
+      1-p
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      2-3p \\
+      1-p
+    \end{pmatrix}
+  \]
+
+  \vspace{0.6cm}
+
+  From $f_H(x^\ast)=f_D(x^\ast)$,
+
+  \[
+    2-3p = 1-p
+  \]
+
+  \[
+    p=\frac12.
+  \]
+
+  \[
+    x^\ast =
+    \begin{pmatrix}
+      1/2 \\
+      1/2
+    \end{pmatrix}.
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{ESS Check: Two Conditions}
+
+  {\itshape\color{brown!90}
+  First remove any unconditionally strictly dominated types.
+  }
+
+  \vspace{0.5cm}
+
+  For every remaining mutant $y\neq x^\ast$, check two conditions:
+
+  \vspace{0.8cm}
+
+  \hspace*{0.8cm}
+  \begin{minipage}{0.90\textwidth}
+    \textbf{I.} Mutants cannot do better against residents:
+
+    \[
+      x^{\ast\top}Ax^\ast
+      =
+      y^\top A x^\ast
+    \]
+
+    \vspace{0.3cm}
+
+    \textbf{II.} Residents must do better in the mutant environment:
+
+    \[
+      x^{\ast\top}Ay
+      >
+      y^\top Ay
+    \]
+  \end{minipage}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Hawk-Dove Example: ESS Condition I}
+
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, xshift=-0.4cm, yshift=-1.0cm] 
+      at (current page.north east)
+    {
+      \fbox{
+        \(\displaystyle
+          x^{\ast\top}Ax^\ast
+          =
+          y^\top A x^\ast
+        \)
+      }
+    };
+  \end{tikzpicture}
+
+  For any mutant
+
+  \vspace{-0.6cm}
+  \[
+    y =
+    \begin{pmatrix}
+      q \\
+      1-q
+    \end{pmatrix},
+  \]
+
+  \vspace{0.2cm}
+
+  \[
+    x^\ast =
+    \begin{pmatrix}
+      1/2 \\
+      1/2
+    \end{pmatrix},
+    \qquad
+    Ax^\ast =
+    \begin{pmatrix}
+      1/2 \\
+      1/2
+    \end{pmatrix}.
+  \]
+
+  \vspace{0.2cm}
+
+  \[
+    y^\top A x^\ast
+    =
+    \begin{pmatrix}
+      q & 1-q
+    \end{pmatrix}
+    \begin{pmatrix}
+      1/2 \\
+      1/2
+    \end{pmatrix}
+    =
+    \frac12
+    =
+    x^{\ast\top}A x^\ast.
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Hawk-Dove Example: ESS Condition II}
+
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, xshift=-0.4cm, yshift=-1.0cm] 
+      at (current page.north east)
+    {
+      \fbox{
+        \(\displaystyle
+          x^{\ast\top}Ay
+          >
+          y^\top Ay
+        \)
+      }
+    };
+  \end{tikzpicture}
+
+  \vspace{-0.8cm}
+
+  For any mutant
+
+  \vspace{-0.4cm}
+  \[
+    y =
+    \begin{pmatrix}
+      q \\
+      1-q
+    \end{pmatrix},
+    \qquad
+    q\neq \frac12,
+  \]
+
+  \vspace{0.2cm}
+
+  \[
+    x^{\ast\top}
+    =
+    \begin{pmatrix}
+      1/2 & 1/2
+    \end{pmatrix},
+    \qquad
+    x^{\ast\top}A
+    =
+    \begin{pmatrix}
+      -1/2 & 3/2
+    \end{pmatrix}.
+  \]
+
+  \vspace{0.2cm}
+
+  \[
+  \begin{aligned}
+    &\phantom{;=;}
+    x^{\ast\top}Ay-y^\top Ay \\
+    &=
+    \frac12 q+\frac32(1-q)
+    -
+    \bigl(q(2-3q)+(1-q)^2\bigr) \\
+    &=
+    \frac{(2q-1)^2}{2} \\
+    &>
+    0.
+  \end{aligned}
+  \]
+
+  \pause
+
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south east, xshift=-0.6cm, yshift=0.6cm]
+      at (current page.south east)
+    {
+      Therefore, $x^\ast$ is an ESS. \(\blacksquare\)
+    };
+  \end{tikzpicture}
+\end{frame}

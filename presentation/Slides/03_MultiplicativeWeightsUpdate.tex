@@ -1,0 +1,350 @@
+\section{Multiplicative Weights Update}
+
+\begin{frame}
+  \frametitle{Short Recap: MWU}
+
+  \vspace{0.4cm}
+
+  \[
+    x_i(t+1)
+    =
+    \frac{
+      x_i(t)\exp(\eta u_i(t))
+    }{
+      \sum_j x_j(t)\exp(\eta u_j(t))
+    },
+    \qquad t\in\mathbb{N}_0
+  \]
+
+  \vspace{1.2cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item $u_i(t)$ is the payoff of action $i$ in round $t$.
+    \item Exponential weighting in discrete time.
+    \item Multiplicative update followed by normalization.
+  \end{itemize}
+\end{frame}
+
+
+\subsection{Deriving the Logit Representation}
+
+\begin{frame}
+  \frametitle{From u-RD to Log Derivative}
+
+  \vspace{1.5cm}
+
+  \begin{overprint}
+    \onslide<1>
+    \[
+      \dot{x}_i(t)
+      =
+      x_i(t)
+      \bigl(
+        u_i(t)-\langle x(t),u(t)\rangle
+      \bigr)
+    \]
+
+    \onslide<2>
+    \[
+      \frac{\dot{x}_i(t)}{x_i(t)}
+      =
+      u_i(t)-\langle x(t),u(t)\rangle
+    \]
+
+    \onslide<3>
+    \[
+      \frac{\dot{x}_i(t)}{x_i(t)}
+      =
+      \textcolor{black!10}{u_i(t)-\langle x(t),u(t)\rangle}
+    \]
+    
+    \vspace{0.3cm}
+    
+    \begin{center}
+      \small
+      Relative growth rate.
+    \end{center}
+
+    \onslide<4>
+    \[
+      \frac{\dot{x}_i(t)}{x_i(t)}
+      =
+      \frac{1}{x_i(t)}\dot{x}_i(t)
+      \;
+      \textcolor{black!10}{
+        =
+        \frac{d\log x_i(t)}{dx_i(t)}
+        \cdot
+        \frac{dx_i(t)}{dt}
+        =
+        \frac{d}{dt}\log x_i(t)
+      }
+    \]
+
+    \onslide<5>
+    \[
+      \frac{\dot{x}_i(t)}{x_i(t)}
+      =
+      \frac{1}{x_i(t)}\dot{x}_i(t)
+      =
+      \frac{d\log x_i(t)}{dx_i(t)}
+      \cdot
+      \frac{dx_i(t)}{dt}
+      \;
+      \textcolor{black!10}{
+        =
+        \frac{d}{dt}\log x_i(t)
+      }
+    \]
+    
+    \onslide<6>
+    \[
+      \frac{\dot{x}_i(t)}{x_i(t)}
+      =
+      \frac{1}{x_i(t)}\dot{x}_i(t)
+      =
+      \frac{d\log x_i(t)}{dx_i(t)}
+      \cdot
+      \frac{dx_i(t)}{dt}
+      =
+      \frac{d}{dt}\log x_i(t)
+    \]
+    
+    \vspace{0.3cm}
+    
+    \begin{center}
+      \small
+      Relative growth rate is logarithmic growth.
+    \end{center}
+
+    \onslide<7>
+    \[
+      \frac{d}{dt}\log x_i(t)
+      =
+      u_i(t)-\langle x(t),u(t)\rangle
+    \]
+  \end{overprint}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integrating Logarithmic Growth}
+
+  \vspace{1.5cm}
+
+  \begin{overprint}
+    \onslide<1>
+    \[
+      \int_0^t
+      \frac{d}{ds}\log x_i(s)\,ds
+      =
+      \int_0^t
+      \Bigl(
+        u_i(s)-\langle x(s),u(s)\rangle
+      \Bigr)\,ds
+    \]
+
+    \onslide<2>
+    \[
+      \log x_i(t)-\log x_i(0)
+      =
+      \int_0^t
+      \Bigl(
+        u_i(s)-\langle x(s),u(s)\rangle
+      \Bigr)\,ds
+    \]
+
+    \onslide<3>
+    \[
+      \log x_i(t)
+      =
+      \log x_i(0)
+      +
+      \int_0^t u_i(s)\,ds
+      -
+      \int_0^t \langle x(s),u(s)\rangle\,ds
+    \]
+
+    \onslide<4>
+    \[
+      \log x_i(t)
+      =
+      \log x_i(0)
+      +
+      \underbrace{\int_0^t u_i(s)\,ds}_{U_i(t)}
+      -
+      \underbrace{\int_0^t \langle x(s),u(s)\rangle\,ds}_{C(t)}
+      \]
+    
+    \vspace{0.6cm}
+    
+    \begin{itemize}
+      \setlength\itemsep{0.4cm}
+      \item $U_i(t)$ is action-specific cumulative payoff.
+      \item $C(t)$ is common to all actions.
+    \end{itemize}
+
+    \onslide<5>
+    \[
+      \log x_i(t)
+      =
+      \log x_i(0)
+      +
+      U_i(t)
+      -
+      C(t)
+    \]
+  \end{overprint}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Exponentiating}
+
+  \vspace{1.5cm}
+
+  \begin{overprint}
+    \onslide<1>
+    \[
+      x_i(t)
+      =
+      \exp\bigl(\log x_i(0)+U_i(t)-C(t)\bigr)
+    \]
+
+    \onslide<2>
+    \[
+      x_i(t)
+      =
+      x_i(0)\exp(U_i(t))\exp(-C(t))
+    \]
+
+    \onslide<3>
+    \[
+      \hspace{0.73cm}
+      x_i(t)
+      =
+      x_i(0)\exp(U_i(t))
+      \underbrace{\exp(-C(t))}_{\text{common to all actions}}
+    \]
+
+    \onslide<4>
+    \[
+      \hspace{0.73cm}
+      x_i(t)
+      \propto
+      x_i(0)\exp(U_i(t))
+      \textcolor{black!10}{\underbrace{\exp(-C(t))}_{\text{common to all actions}}}
+    \]
+  \end{overprint}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Normalization}
+  From
+
+  \[
+    x_i(t)
+    \propto
+    x_i(0)\exp(U_i(t)),
+  \]
+
+  \vspace{0.6cm}
+
+  normalize over all actions:
+
+  \vspace{0.3cm}
+
+  \[
+    x_i(t)
+    =
+    \frac{
+      x_i(0)\exp(U_i(t))
+    }{
+      \sum_j x_j(0)\exp(U_j(t))
+    }.
+  \]
+
+  \vspace{0.6cm}
+
+  \begin{itemize}
+    \item This is the logit representation of u-RD.
+  \end{itemize}
+\end{frame}
+
+
+\subsection{Comparing u-RD and MWU}
+
+\begin{frame}
+  \frametitle{MWU via Cumulative Rewards}
+
+  Define cumulative rewards:
+
+  \[
+    U_i(t)=\sum_{s=0}^{t-1}u_i(s),
+    \qquad t\in\mathbb{N}_0.
+  \]
+
+  \vspace{0.4cm}
+
+  Then MWU can be written as
+
+  \[
+    x_i(t)
+    =
+    \frac{
+      x_i(0)\exp\bigl(\eta U_i(t)\bigr)
+    }{
+      \sum_j x_j(0)\exp\bigl(\eta U_j(t)\bigr)
+    }.
+  \]
+
+  \vspace{0.4cm}
+
+  \begin{itemize}
+    \item This is the closed-form cumulative-reward view of MWU.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{u-RD and MWU: Same Shape}
+
+  \vspace{0.4cm}
+
+  \[
+  \begin{aligned}
+    \text{u-RD:}\qquad
+    x_i(t)
+    &=
+    \frac{
+      x_i(0)\exp\left(\int_0^t u_i(s)\,ds\right)
+    }{
+      \sum_j x_j(0)\exp\left(\int_0^t u_j(s)\,ds\right)
+    },
+    && t\in\mathbb{R}_{\ge 0}
+    \\[0.8cm]
+    \text{MWU:}\qquad
+    x_i(t)
+    &=
+    \frac{
+      x_i(0)\exp\left(\eta\sum_{s=0}^{t-1} u_i(s)\right)
+    }{
+      \sum_j x_j(0)\exp\left(\eta\sum_{s=0}^{t-1} u_j(s)\right)
+    },
+    && t\in\mathbb{N}_0
+  \end{aligned}
+  \]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Relations and Differences}
+
+  \vspace{0.2cm}
+
+  \begin{itemize}
+    \setlength\itemsep{0.4cm}
+    \item u-RD accumulates payoff continuously by an integral.
+    \item MWU accumulates payoff discretely by a sum.
+    \item MWU has a learning rate $\eta$ controlling the update size.
+    \item Both use exponential weighting of cumulative performance.
+    \item Same principle: relative performance changes relative weight.
+  \end{itemize}
+\end{frame}

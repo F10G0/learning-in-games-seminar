@@ -1,0 +1,82 @@
+\documentclass[aspectratio=43,compress,12pt,t]{beamer}
+
+\usetheme{TUMclean}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{diagbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Footline context
+\renewcommand{\presentationcontext}{%
+  \ifx\insertsection\empty
+    Seminar: Learning in Games%
+  \else
+    \insertsection%
+  \fi
+}
+
+% Title page
+\title{Replicator Dynamics, MWU, and Their Evolutionary Motivation}
+\subtitle{Seminar: Learning in Games}
+\author{Yifan Gong}
+\institute{Technical University of Munich}
+\date{June 16, 2026}
+
+\AtBeginSection[]{
+  \begin{frame}
+    \vspace{3cm}
+    
+    \begin{center}
+      {\usebeamercolor[fg]{title}\LARGE\bfseries\insertsection}
+    \end{center}
+  \end{frame}
+}
+
+\AtBeginSubsection[]{
+  \begin{frame}
+    \vspace{3cm}
+    \begin{center}
+      {\usebeamercolor[fg]{title}\Large\bfseries\insertsubsection}
+    \end{center}
+  \end{frame}
+}
+
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{0.1cm}
+  \setlength{\belowdisplayskip}{0.1cm}
+  \setlength{\abovedisplayshortskip}{0.1cm}
+  \setlength{\belowdisplayshortskip}{0.1cm}
+}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{Table of Contents}
+
+  \vspace{-0.5cm}
+
+  \tableofcontents[subsectionstyle=hide]
+\end{frame}
+
+% Slides
+\input{Slides/00_Introduction}
+\input{Slides/01_EvolutionaryMotivation}
+\input{Slides/02_ReplicatorDynamics}
+\input{Slides/03_MultiplicativeWeightsUpdate}
+\input{Slides/04_ConvergenceStability}
+\input{Slides/05_Summary}
+
+\end{document}
